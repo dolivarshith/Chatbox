@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root {
+    --bg-color: #050510;
+    --neon-green: #39ff14;
+    --neon-pink: #ff007f;
+    --neon-blue: #00f0ff;
+    --text-color: #e0e0e0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--neon-green);
+    font-family: 'Share Tech Mono', monospace;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* CRT Scanline Effect */
+.crt-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.terminal-container {
+    width: 90%;
+    max-width: 800px;
+    height: 85vh;
+    background: rgba(5, 5, 16, 0.8);
+    border: 2px solid var(--neon-blue);
+    box-shadow: 0 0 15px var(--neon-blue), inset 0 0 15px var(--neon-blue);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--neon-pink);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: var(--neon-pink);
+    font-size: 1.5rem;
+    text-shadow: 0 0 5px var(--neon-pink);
+}
+
+.status .neon-text {
+    color: var(--neon-green);
+    text-shadow: 0 0 5px var(--neon-green);
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+#chatbox {
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-right: 10px;
+}
+
+#chatbox::-webkit-scrollbar {
+    width: 8px;
+}
+#chatbox::-webkit-scrollbar-track {
+    background: #000;
+}
+#chatbox::-webkit-scrollbar-thumb {
+    background: var(--neon-blue);
+    border-radius: 4px;
+}
+
+.message {
+    display: flex;
+    gap: 10px;
+    word-break: break-word;
+    line-height: 1.4;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message.user .sender {
+    color: var(--neon-blue);
+}
+
+.message.ai .sender {
+    color: var(--neon-pink);
+}
+
+.message.user .text {
+    color: var(--text-color);
+}
+
+.message.ai .text {
+    color: var(--neon-green);
+    text-shadow: 0 0 2px var(--neon-green);
+}
+
+#chat-form {
+    display: flex;
+    margin-top: 20px;
+    align-items: center;
+    border-top: 1px solid var(--neon-blue);
+    padding-top: 15px;
+}
+
+.prompt-symbol {
+    color: var(--neon-pink);
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+
+#user-input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 1.1rem;
+    outline: none;
+}
+
+#user-input::placeholder {
+    color: rgba(224, 224, 224, 0.3);
+}
+
+button {
+    background: transparent;
+    border: 1px solid var(--neon-pink);
+    color: var(--neon-pink);
+    padding: 8px 15px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+button:hover {
+    background: var(--neon-pink);
+    color: #000;
+    box-shadow: 0 0 10px var(--neon-pink);
+}
+
+.glitch {
+    position: relative;
+}
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+}
+.glitch::before {
+    left: 2px;
+    text-shadow: -1px 0 red;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+.glitch::after {
+    left: -2px;
+    text-shadow: -1px 0 blue;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+@keyframes glitch-anim {
+    0% { clip: rect(74px, 9999px, 83px, 0); }
+    20% { clip: rect(10px, 9999px, 32px, 0); }
+    40% { clip: rect(62px, 9999px, 8px, 0); }
+    60% { clip: rect(11px, 9999px, 5px, 0); }
+    80% { clip: rect(98px, 9999px, 50px, 0); }
+    100% { clip: rect(41px, 9999px, 81px, 0); }
+}
+@keyframes glitch-anim2 {
+    0% { clip: rect(27px, 9999px, 19px, 0); }
+    20% { clip: rect(65px, 9999px, 72px, 0); }
+    40% { clip: rect(49px, 9999px, 90px, 0); }
+    60% { clip: rect(59px, 9999px, 15px, 0); }
+    80% { clip: rect(7px, 9999px, 58px, 0); }
+    100% { clip: rect(100px, 9999px, 85px, 0); }
+}
